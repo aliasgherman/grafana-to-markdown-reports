@@ -1,4 +1,4 @@
-# Project_GrafanaDB_To_Markdown_Reports
+# grafana-to-markdown-reports
 
 > **Read a Grafana dashboard JSON file, run its SQL queries against a database,
 > profile the resulting timeseries for anomalies, and emit a Markdown report
@@ -89,11 +89,11 @@ pip install -e ".[dev]"
 
 ```bash
 # uv
-uv add "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/Project_GrafanaDB_To_Markdown_Reports@v1.0.0"
+uv add "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/grafana-to-markdown-reports@main"
 
 # pip / pipx (CLI only)
-pip install "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/Project_GrafanaDB_To_Markdown_Reports@v1.0.0"
-pipx install "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/Project_GrafanaDB_To_Markdown_Reports@v1.0.0"
+pip install "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/grafana-to-markdown-reports@main"
+pipx install "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/grafana-to-markdown-reports@main"
 ```
 
 ### PostgreSQL support
@@ -101,7 +101,7 @@ pipx install "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/
 Install the `postgres` extra, which pulls in `psycopg[binary]`:
 
 ```bash
-uv add "grafana-to-markdown-reports[postgres] @ git+https://github.com/aliasgherman/Project_GrafanaDB_To_Markdown_Reports@v1.0.0"
+uv add "grafana-to-markdown-reports[postgres] @ git+https://github.com/aliasgherman/grafana-to-markdown-reports@main"
 ```
 
 > ⚠️ PostgreSQL is **best-effort**: it works only for dashboards whose SQL is
@@ -131,9 +131,6 @@ Alternatively, pass one of these explicitly to `generate_report()`:
   hatch for tests, custom transports, or any query runner that returns a
   DataFrame (see [Using this as a library](#using-this-as-a-library-in-another-project)).
 
-> **Security note:** pre-1.0 scripts in this repo's git history hardcoded a
-> username/password/host. That history is still published — **rotate those
-> credentials**. The current package contains none.
 
 ---
 
@@ -396,10 +393,10 @@ files.
 
 ```bash
 # from Voice_Agent_MCP_2026 (uv)
-uv add "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/Project_GrafanaDB_To_Markdown_Reports@v1.0.0"
-# or: pip install "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/Project_GrafanaDB_To_Markdown_Reports@v1.0.0"
+uv add "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/grafana-to-markdown-reports@main"
+# or: pip install "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/grafana-to-markdown-reports@main"
 # pin a commit for reproducibility:
-uv add "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/Project_GrafanaDB_To_Markdown_Reports@<commit-sha>"
+uv add "grafana-to-markdown-reports @ git+https://github.com/aliasgherman/grafana-to-markdown-reports@<commit-sha>"
 ```
 
 After this, `import grafana_to_markdown` works from any module in the
@@ -612,19 +609,19 @@ Notes for the MCP integration:
 - For tests, pass a fake `executor` returning a synthetic DataFrame — no DB
   needed (see `tests/test_parser_and_report.py` in this repo).
 
-## Security & publishing checklist
+## Security
 
-Before making this repository public:
-
-- [x] Credentials are environment-only (`.env` gitignored, `.env.example`
-      committed with placeholders).
-- [ ] **Rotate any credentials that ever appeared in git history** — the
-      pre-1.0 flat scripts hardcoded one; see the note in [Configuration](#configuration--no-credentials-in-the-code).
-- [ ] **Scrub the sample dashboards.** `grafana_json/*.json` are real
-      dashboards: they contain the datasource UID (`vYRvbvDVk`) and internal
-      schema/table names (e.g. `naamprivate.*`). Sanitise or replace them
-      with synthetic fixtures before publishing.
-- [ ] Check `git log --all -p | grep -iE 'password|secret|token'` for leaks.
+- Credentials are environment-only: `.env` is gitignored and `.env.example`
+  is committed with placeholders only. The package never bakes credentials
+  into code; the CLI loads `$CWD/.env`, consuming projects set
+  `GRAFANA_MD_DB_*` in their own process environment.
+- Dashboard variable values are supplied upfront as a dict at call time —
+  they are substituted into SQL as quoted literals (single quotes escaped);
+  `${VAR:raw}` inserts verbatim, so only pass trusted values for it.
+- The sample dashboards in `grafana_json/` are real dashboards: they
+  contain internal schema/table names and datasource UIDs (no credentials).
+  Scrub or replace them with synthetic fixtures if your deployment's schema
+  names are sensitive.
 
 License: MIT (see [LICENSE](LICENSE)).
 

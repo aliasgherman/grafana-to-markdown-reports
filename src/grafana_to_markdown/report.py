@@ -60,8 +60,12 @@ def save_markdown(content: str, file_path: str | Path) -> Path:
 def _substitute_variables(query: str, variable_values: dict[str, str]) -> str:
     for name, value in variable_values.items():
         query = query.replace(f"${{{name}:raw}}", str(value))
-        query = query.replace(f"${{{name}}}", f"'{value}'")
-        query = query.replace(f"${name}", f"'{value}'")
+        # Quoted substitutions: escape embedded single quotes (SQL '' doubling)
+        # so a value cannot break out of the literal. ${VAR:raw} is verbatim
+        # by design — only pass trusted values for it.
+        quoted = f"'{str(value).replace(chr(39), chr(39) * 2)}'"
+        query = query.replace(f"${{{name}}}", quoted)
+        query = query.replace(f"${name}", quoted)
     return query
 
 

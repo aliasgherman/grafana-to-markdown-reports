@@ -59,6 +59,15 @@ def test_time_filter_rewrite():
         "SELECT ts BETWEEN '2025-01-01' AND '2025-01-02'"
 
 
+def test_variable_substitution_escapes_single_quotes():
+    from grafana_to_markdown.report import _substitute_variables
+    assert _substitute_variables("SELECT * FROM t WHERE site=$SITE AND agg=${AGG}",
+                                {"SITE": "O'Brien", "AGG": "x'y"}) == \
+        "SELECT * FROM t WHERE site='O''Brien' AND agg='x''y'"
+    # :raw stays verbatim by design
+    assert _substitute_variables("IN (${IDS:raw})", {"IDS": "1,2"}) == "IN (1,2)"
+
+
 def _executor_factory(df, fail_on=None):
     def executor(query, database):
         if fail_on and fail_on in query:
