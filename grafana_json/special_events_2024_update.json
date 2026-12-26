@@ -1,0 +1,5035 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "target": {
+          "limit": 100,
+          "matchAny": false,
+          "tags": [],
+          "type": "dashboard"
+        },
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 237,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "description": "This panel will try to analyze the usage patterns of dashboards etc.",
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 22,
+        "y": 0
+      },
+      "id": 74,
+      "options": {
+        "analyticsOptions": {
+          "dashboard": "$__dashboard",
+          "flatten": true,
+          "heartbeatAlways": false,
+          "heartbeatInterval": 60,
+          "postEnd": true,
+          "postHeartbeat": false,
+          "postStart": true,
+          "server": "https://eagle-eye.vodafone.com.qa:9600/write",
+          "showDetails": false
+        }
+      },
+      "pluginVersion": "2.1.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 82,
+          "refId": "A"
+        }
+      ],
+      "title": "AE",
+      "type": "macropower-analytics-panel"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 2
+      },
+      "id": 80,
+      "panels": [],
+      "title": "CELLNAMES AND LICENSE HELPER",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "vYRvbvDVk"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 10,
+        "x": 0,
+        "y": 3
+      },
+      "id": 86,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": true
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        {
+          "dataset": "aam",
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH CTE AS\r\n(\r\nSELECT `DATE`, \r\n\tSITEID AS SITENO, \r\n\tAAM_NENAME,\r\n\tSUM(`N.USER.RRCCONN.MAX`) AS MAX_USERS\r\nFROM\r\n\taam.ssv_5g JOIN aamprivate.cell_list_special_events_aam ON ssv_5g.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n\tJOIN managed_objects.nrcell ON nrcell.CELLNAME = cell_list_special_events_aam.CELLNAME\r\nWHERE \r\n `DATE` >= NOW() - INTERVAL 400 DAY -- $__timeFilter(`DATE`)\r\n--\t `DATE` >= '2025-01-01'\r\n\tAND GENERATION = '5G'\r\n\tAND cell_list_special_events_aam.`VenueName` = $Venue_Name \r\n\t\r\n\tGROUP BY DATE, SITENO, AAM_NENAME\r\n)\r\nSELECT \r\nSITENO,\r\nAAM_NENAME,\r\nMAX(MAX_USERS) AS SUM_MAX_USERS,\r\nROUND(MAX(MAX_USERS) * 1.15) AS SUGGESTED_USERS\r\nFROM\r\nCTE\r\nGROUP BY\r\nSITENO, AAM_NENAME\r\n",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "5G License Helper | Based on last 400 Days",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "vYRvbvDVk"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 4,
+        "x": 10,
+        "y": 3
+      },
+      "id": 87,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": true,
+          "fields": "",
+          "reducer": [
+            "count"
+          ],
+          "show": true
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        {
+          "dataset": "aam",
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select DISTINCT SITEID \r\nFROM \r\naamprivate.cell_list_special_events_aam\r\nWHERE\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Event SITE IDs",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "vYRvbvDVk"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 10,
+        "x": 10,
+        "y": 12
+      },
+      "id": 88,
+      "options": {
+        "controls": {
+          "mouseWheelZoom": true,
+          "showAttribution": true,
+          "showDebug": false,
+          "showMeasure": false,
+          "showScale": false,
+          "showZoom": true
+        },
+        "layers": [
+          {
+            "config": {
+              "showLegend": true,
+              "style": {
+                "color": {
+                  "fixed": "dark-green"
+                },
+                "opacity": 0.4,
+                "rotation": {
+                  "fixed": 0,
+                  "max": 360,
+                  "min": -360,
+                  "mode": "mod"
+                },
+                "size": {
+                  "fixed": 5,
+                  "max": 15,
+                  "min": 2
+                },
+                "symbol": {
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
+                },
+                "symbolAlign": {
+                  "horizontal": "center",
+                  "vertical": "center"
+                },
+                "textConfig": {
+                  "fontSize": 12,
+                  "offsetX": 0,
+                  "offsetY": 0,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
+                }
+              }
+            },
+            "location": {
+              "mode": "auto"
+            },
+            "name": "Layer 1",
+            "tooltip": true,
+            "type": "markers"
+          }
+        ],
+        "tooltip": {
+          "mode": "details"
+        },
+        "view": {
+          "allLayers": true,
+          "id": "fit",
+          "lat": 0,
+          "lon": 0,
+          "zoom": 15
+        }
+      },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        {
+          "dataset": "aam",
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select *\r\nFROM \r\naamprivate.cell_list_special_events_aam\r\nWHERE\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "CELLS IN REPORT",
+      "type": "geomap"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "vYRvbvDVk"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 10,
+        "x": 0,
+        "y": 13
+      },
+      "id": 78,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        {
+          "dataset": "aam",
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select *\r\nFROM \r\naamprivate.cell_list_special_events_aam\r\nWHERE\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "CELLS IN REPORT",
+      "type": "table"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 22
+      },
+      "id": 79,
+      "panels": [
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 10,
+            "x": 0,
+            "y": 4
+          },
+          "id": 82,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "11.4.0",
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH CTE AS\r\n(\r\nSELECT\r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\n-- `Venue Name`,\r\nSUM(CASE WHEN (\r\n\t\t\t\t(((`N.PRB.DL.USED.AVG` / `N.PRB.DL.AVAIL.AVG`)  BETWEEN 0.8 AND 0.899) OR ((`N.PRB.UL.USED.AVG` / `N.PRB.UL.AVAIL.AVG`) BETWEEN 0.8 AND 0.899) )\r\n\t\t\t\tAND\r\n\t\t\t\t\r\n\t\t\t\t(((`N.PRB.DL.USED.AVG` / `N.PRB.DL.AVAIL.AVG`)  < 0.9) AND ((`N.PRB.UL.USED.AVG` / `N.PRB.UL.AVAIL.AVG`) < 0.9))\r\n\t\t\t\t\r\n\t\t\t\t)\r\n\t\t\t\t\r\n\t\t\t\tTHEN 1 ELSE 0 END) AS `UTIL_80_90`,\r\nSUM(CASE WHEN ((`N.PRB.DL.USED.AVG` / `N.PRB.DL.AVAIL.AVG`)  >= 0.9) OR ((`N.PRB.UL.USED.AVG` / `N.PRB.UL.AVAIL.AVG`) >= 0.9) THEN 1 ELSE 0 END) AS `UTIL_GT_90`\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VENUENAME` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, \r\n-- `Venue Name`, \r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`\r\n)\r\nSELECT * FROM CTE;\r\n",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "5G - High Utilized Cell Trend | $Venue_Name <$VENUETYPE>",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 9,
+            "x": 10,
+            "y": 4
+          },
+          "id": 83,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "11.4.0",
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH CTE AS\r\n(\r\nSELECT\r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\n-- SUM(1) AS CELLCOUNT,\r\nSUM(CASE \r\n\tWHEN (\r\n\t\t( ((`L.CHMEAS.PRB.DL.USED.AVG` / `L.CHMEAS.PRB.DL.AVAIL`)  BETWEEN 0.8 AND 0.899) OR ((`L.CHMEAS.PRB.UL.USED.AVG` / `L.CHMEAS.PRB.UL.AVAIL`) BETWEEN 0.8 AND 0.899))\r\n\t\tAND\r\n\t\t( ((`L.CHMEAS.PRB.DL.USED.AVG` / `L.CHMEAS.PRB.DL.AVAIL`)  < 0.9) AND ((`L.CHMEAS.PRB.UL.USED.AVG` / `L.CHMEAS.PRB.UL.AVAIL`)  < 0.9) )\r\n\t\t)\r\n\t\t THEN 1 ELSE 0 END) AS `UTIL_80_90`,\r\n\r\nSUM(CASE WHEN ((`L.CHMEAS.PRB.DL.USED.AVG` / `L.CHMEAS.PRB.DL.AVAIL`)  >= 0.9) OR ((`L.CHMEAS.PRB.UL.USED.AVG` / `L.CHMEAS.PRB.UL.AVAIL`) >= 0.9) THEN 1 ELSE 0 END) AS `UTIL_GT_90`\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, \r\n-- `Venue Name`, \r\n`SITEType`\r\nORDER BY `DATETIME_KEY`\r\n)\r\nSELECT * FROM CTE;\r\n",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "4G - High Utilized Cell Trend | $Venue_Name <$VENUETYPE>",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "filterable": true,
+                "inspect": false
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 10,
+            "x": 0,
+            "y": 12
+          },
+          "id": 85,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "count"
+              ],
+              "show": true
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH CTE AS\r\n(\r\nSELECT\r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\ncell_5g_basic.`CELL NAME`,\r\n(`N.PRB.DL.USED.AVG` / `N.PRB.DL.AVAIL.AVG`) AS `DL_PRB_UTIL`,\r\n(`N.PRB.UL.USED.AVG` / `N.PRB.UL.AVAIL.AVG`) AS `UL_PRB_UTIL`\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nAND \r\n(( (`N.PRB.DL.USED.AVG` / `N.PRB.DL.AVAIL.AVG`) >= 0.8) OR ((`N.PRB.UL.USED.AVG` / `N.PRB.UL.AVAIL.AVG`) >= 0.8) )\r\n\r\nORDER BY `DATETIME_KEY`\r\n)\r\nSELECT * FROM CTE;\r\n",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "5G - High Utilized Cell Trend | $Venue_Name <$VENUETYPE>",
+          "type": "table"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "filterable": true,
+                "inspect": false
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 9,
+            "x": 10,
+            "y": 12
+          },
+          "id": 84,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "count"
+              ],
+              "show": true
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH CTE AS\r\n(\r\nSELECT\r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\ncell_4g_basic.`CELL NAME`,\r\n(`L.CHMEAS.PRB.DL.USED.AVG` / `L.CHMEAS.PRB.DL.AVAIL`) AS `DL_PRB_UTIL`,\r\n(`L.CHMEAS.PRB.UL.USED.AVG` / `L.CHMEAS.PRB.UL.AVAIL`) AS `UL_PRB_UTIL`\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nAND\r\n( ((`L.CHMEAS.PRB.DL.USED.AVG` / `L.CHMEAS.PRB.DL.AVAIL`) >= 0.8) OR ((`L.CHMEAS.PRB.UL.USED.AVG` / `L.CHMEAS.PRB.UL.AVAIL`) >= 0.8) )\r\n\r\n)\r\nSELECT * FROM CTE;\r\n",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "4G - High Utilized Cell Trend | $Venue_Name <$VENUETYPE>",
+          "type": "table"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  },
+                  {
+                    "color": "text",
+                    "value": 6
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 19,
+            "x": 0,
+            "y": 20
+          },
+          "id": 90,
+          "options": {
+            "basemap": {
+              "config": {},
+              "name": "Layer 0",
+              "type": "default"
+            },
+            "controls": {
+              "mouseWheelZoom": true,
+              "showAttribution": true,
+              "showDebug": false,
+              "showMeasure": false,
+              "showScale": false,
+              "showZoom": true
+            },
+            "layers": [
+              {
+                "config": {
+                  "showLegend": true,
+                  "style": {
+                    "color": {
+                      "field": "UTIL_GT_68",
+                      "fixed": "dark-green"
+                    },
+                    "opacity": 0.2,
+                    "rotation": {
+                      "fixed": 0,
+                      "max": 360,
+                      "min": -360,
+                      "mode": "mod"
+                    },
+                    "size": {
+                      "field": "UTIL_GT_68",
+                      "fixed": 5,
+                      "max": 15,
+                      "min": 2
+                    },
+                    "symbol": {
+                      "fixed": "img/icons/marker/circle.svg",
+                      "mode": "fixed"
+                    },
+                    "symbolAlign": {
+                      "horizontal": "center",
+                      "vertical": "center"
+                    },
+                    "text": {
+                      "field": "SITEID",
+                      "fixed": "",
+                      "mode": "field"
+                    },
+                    "textConfig": {
+                      "fontSize": 10,
+                      "offsetX": 0,
+                      "offsetY": 0,
+                      "textAlign": "left",
+                      "textBaseline": "top"
+                    }
+                  }
+                },
+                "location": {
+                  "mode": "auto"
+                },
+                "name": "Layer 1",
+                "tooltip": true,
+                "type": "markers"
+              }
+            ],
+            "tooltip": {
+              "mode": "details"
+            },
+            "view": {
+              "allLayers": true,
+              "id": "fit",
+              "lat": 0,
+              "lon": 0,
+              "zoom": 15
+            }
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "WITH CTE4G AS\r\n(\r\nSELECT\r\n\tSITEID,\r\n\tSUM(CASE WHEN ((`L.CHMEAS.PRB.DL.USED.AVG` / `L.CHMEAS.PRB.DL.AVAIL`)  >= 0.68) OR ((`L.CHMEAS.PRB.UL.USED.AVG` / `L.CHMEAS.PRB.UL.AVAIL`) >= 0.68) THEN 1 ELSE 0 END) AS `UTIL_GT_68`\r\nFROM \r\n\tran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\n\tcell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n\t`TIME` = (SELECT MAX(TIME) FROM ran_hourly.cell_4g_basic)\r\nAND\r\n\tcell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n\t`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY SITEID\r\n),\r\nCTE5G AS\r\n(\r\nSELECT\r\n\tSITEID,\r\n\tSUM(CASE WHEN ((`N.PRB.DL.USED.AVG` / `N.PRB.DL.AVAIL.AVG`)  >= 0.68) OR ((`N.PRB.UL.USED.AVG` / `N.PRB.UL.AVAIL.AVG`) >= 0.68) THEN 1 ELSE 0 END) AS `UTIL_GT_68`\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n`TIME` = (SELECT MAX(TIME) FROM ran_hourly.cell_5g_basic)\r\nAND\r\ncell_list_special_events_aam.`VENUENAME` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\nSITEID\r\n),\r\nCTECOMBINEDCONGESTION AS (\r\nSELECT * FROM CTE5G\r\nUNION\r\nSELECT * FROM CTE4G\r\n)\r\nSELECT \r\n\tCTECOMBINEDCONGESTION.UTIL_GT_68,\r\n\tcell_list_special_events_aam.*\r\n\r\n FROM CTECOMBINEDCONGESTION JOIN aamprivate.cell_list_special_events_aam ON CTECOMBINEDCONGESTION.SITEID = cell_list_special_events_aam.SITEID",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Map View | $Venue_Name <$VENUETYPE>",
+          "type": "geomap"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "dark-purple"
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "gbytes"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 3,
+            "x": 0,
+            "y": 28
+          },
+          "id": 63,
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n(SUM(`PS TRAFFIC DL_MBYTES_PLANNING`) + SUM(`PS TRAFFIC UL_MBYTES_PLANNING`)) / 1024 / 1024 / 1024 AS  '2G_VOLUME'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "2G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`ARN_3G_PS_TOTAL_TRAFFIC`) * 1024 * 1024 * 1024/ 1000000 AS '3G_VOLUME'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "3G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n(SUM(`L.THRP.BITS.DL(BIT)`) + SUM(`L.THRP.BITS.UL(BIT)`)) / 8 / 1024 /1024 / 1024 AS `4G_VOLUME`\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n(SUM(`N.THPVOL.DL(KBIT)`) + SUM(`N.THPVOL.UL(KBIT)`)) / 8 / 1024 / 1024 AS `5G_VOLUME`\r\n\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "5G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "name": "Expression",
+                "type": "__expr__",
+                "uid": "__expr__"
+              },
+              "expression": "$2G+$3G+$4G+$5G",
+              "hide": true,
+              "refId": "oldtotal",
+              "type": "math"
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "WITH CTE2G AS (\r\n  SELECT\r\n    CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n    (\r\n      SUM(`PS TRAFFIC DL_MBYTES_PLANNING`) + SUM(`PS TRAFFIC UL_MBYTES_PLANNING`)\r\n    ) / 1024 / 1024 / 1024 AS '2G_VOLUME' -- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n  FROM\r\n    ran_hourly.cell_2g_basic\r\n    JOIN aamprivate.cell_list_special_events_aam ON cell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n  WHERE\r\n    --  `TIME` >= NOW() - INTERVAL 14 DAY\r\n    $__timeFilter(`TIME`)\r\n    AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n    AND `SITETYPE` IN ($VENUETYPE)\r\n  GROUP BY\r\n    `DATETIME_KEY`\r\n  ORDER BY\r\n    `DATETIME_KEY`\r\n),\r\nCTE3G AS (\r\n  SELECT\r\n    CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n    SUM(`ARN_3G_PS_TOTAL_TRAFFIC`) * 1024 * 1024 * 1024 / 1000000 AS '3G_VOLUME'\r\n  FROM\r\n    ran_hourly.cell_3g_basic\r\n    JOIN aamprivate.cell_list_special_events_aam ON cell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n  WHERE\r\n    --  `TIME` >= NOW() - INTERVAL 14 DAY\r\n    $__timeFilter(`TIME`)\r\n    AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n    AND `SITETYPE` IN ($VENUETYPE)\r\n  GROUP BY\r\n    `DATETIME_KEY`\r\n  ORDER BY\r\n    `DATETIME_KEY`\r\n),\r\nCTE4G AS (\r\n  SELECT\r\n    CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n    (\r\n      SUM(`L.THRP.BITS.DL(BIT)`) + SUM(`L.THRP.BITS.UL(BIT)`)\r\n    ) / 8 / 1024 / 1024 / 1024 AS `4G_VOLUME`\r\n  FROM\r\n    ran_hourly.cell_4g_basic\r\n    JOIN aamprivate.cell_list_special_events_aam ON cell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n  WHERE\r\n    --  `TIME` >= NOW() - INTERVAL 14 DAY\r\n    $__timeFilter(`TIME`)\r\n    AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n    AND `SITETYPE` IN ($VENUETYPE)\r\n  GROUP BY\r\n    `DATETIME_KEY`\r\n  ORDER BY\r\n    `DATETIME_KEY`\r\n),\r\nCTE5G AS (\r\n  SELECT\r\n    CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n    (\r\n      SUM(`N.THPVOL.DL(KBIT)`) + SUM(`N.THPVOL.UL(KBIT)`)\r\n    ) / 8 / 1024 / 1024 AS `5G_VOLUME`\r\n  FROM\r\n    ran_hourly.cell_5g_basic\r\n    JOIN aamprivate.cell_list_special_events_aam ON cell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n  WHERE\r\n    --  `TIME` >= NOW() - INTERVAL 14 DAY\r\n    $__timeFilter(`TIME`)\r\n    AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n    AND `SITETYPE` IN ($VENUETYPE)\r\n  GROUP BY\r\n    `DATETIME_KEY`\r\n  ORDER BY\r\n    `DATETIME_KEY`\r\n)\r\nSELECT\r\n  CTE4G.DATETIME_KEY,\r\n  IFNULL(`4G_VOLUME`, 0) + IFNULL(`5G_VOLUME`, 0) + IFNULL(`3G_VOLUME`, 0) + IFNULL(`2G_VOLUME`, 0)\r\nFROM\r\n  CTE4G\r\n  LEFT JOIN CTE2G  USING (`DATETIME_KEY`)\r\n  LEFT JOIN CTE3G  USING (`DATETIME_KEY`)\r\n  LEFT JOIN CTE5G  USING (`DATETIME_KEY`)",
+              "refId": "TOTAL",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Overall Data",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "semi-dark-purple"
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 3,
+            "x": 3,
+            "y": 28
+          },
+          "id": 68,
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "max"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`TYPE`,\r\nSUM(`L.TRAFFIC.USER.MAX`) as '4G_USERS_MAX'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, `TYPE`\r\nORDER BY `DATETIME_KEY`\r\n",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`L.TRAFFIC.USER.MAX`) as 'TOTAL_USERS'\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`\r\n",
+              "refId": "TOTALUSERS",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Max Users | 4G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "purple"
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 3,
+            "x": 6,
+            "y": 28
+          },
+          "id": 69,
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "max"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`TYPE`,\r\nSUM(`N.USER.RRCCONN.MAX.SUM`) as '5G_USERS_MAX'\r\n\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, `TYPE`\r\nORDER BY `DATETIME_KEY`\r\n",
+              "refId": "5G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`N.USER.RRCCONN.MAX.SUM`) as 'TOTAL_USERS'\r\n\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`\r\n",
+              "refId": "TOTALUSERS",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Max Users | 5G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "decimals": 0,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "dark-blue"
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "locale"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 3,
+            "x": 10,
+            "y": 28
+          },
+          "id": 65,
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`4G ERLANGS VOICE`) * 60 as '4G_MINUTES'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`DASHBOARD_2G_MINUTES_V2T`) AS  '2G_MINUTES'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "2G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`AAM_CS_ERLANGS_GROUP`) * 60 AS '3G_CS_MINUTES'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "3G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "name": "Expression",
+                "type": "__expr__",
+                "uid": "__expr__"
+              },
+              "expression": "($2G+$3G+$4G)",
+              "hide": true,
+              "refId": "CSTOTAL",
+              "type": "math"
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "WITH CTE2G AS (\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`DASHBOARD_2G_MINUTES_V2T`) AS  '2G_MINUTES'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`\r\n),\r\nCTE3G AS (\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`AAM_CS_ERLANGS_GROUP`) * 60 AS '3G_MINUTES'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`\r\n),\r\nCTE4G AS (\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`4G ERLANGS VOICE`) * 60 as '4G_MINUTES'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`\r\n),\r\nCTE5G AS (\r\n  SELECT\r\n    CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n    (\r\n      SUM(`N.THPVOL.DL(KBIT)`) + SUM(`N.THPVOL.UL(KBIT)`)\r\n    ) / 8 / 1024 / 1024 AS `5G_VOLUME`\r\n  FROM\r\n    ran_hourly.cell_5g_basic\r\n    JOIN aamprivate.cell_list_special_events_aam ON cell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n  WHERE\r\n    --  `TIME` >= NOW() - INTERVAL 14 DAY\r\n    $__timeFilter(`TIME`)\r\n    AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n    AND `SITETYPE` IN ($VENUETYPE)\r\n  GROUP BY\r\n    `DATETIME_KEY`\r\n  ORDER BY\r\n    `DATETIME_KEY`\r\n)\r\nSELECT\r\n  CTE4G.DATETIME_KEY,\r\n  IFNULL(`4G_MINUTES`, 0) + IFNULL(`3G_MINUTES`, 0) + IFNULL(`2G_MINUTES`, 0)\r\nFROM\r\n  CTE4G\r\n  LEFT JOIN CTE2G USING (`DATETIME_KEY`)\r\n  LEFT JOIN CTE3G USING (`DATETIME_KEY`)\r\n  LEFT JOIN CTE5G USING (`DATETIME_KEY`)",
+              "refId": "TOTAL",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Overall Minutes",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "decimals": 2,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "semi-dark-blue"
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 3,
+            "x": 13,
+            "y": 28
+          },
+          "id": 66,
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "WITH CTE_4G AS\r\n(\r\nSELECT \r\nSUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`) AS `FAILS_4G`,\r\nSUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) as `ATTS_4G`\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\n),\r\nCTE_3G AS\r\n(\r\nSELECT \r\nSUM(`VFQ_GROUP_3G_RAB_ATT_CS`) - SUM(`VFQ_GROUP_3G_RAB_SUCC_16`) AS 'FAILS_3G',\r\nSUM(`VFQ_GROUP_3G_RAB_ATT_CS`) AS 'ATTS_3G'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\n\r\n),\r\nCTE_2G AS\r\n(\r\nSELECT \r\nSUM(`VFQ_GROUP_2G_RTCH_ASSIGN_REQUEST`) - SUM(`VFQ_GROUP_2G_ACC_SUCC`) AS 'FAILS_2G',\r\nSUM(`VFQ_GROUP_2G_RTCH_ASSIGN_REQUEST`) AS 'ATTS_2G'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\n)\r\nSELECT \r\n    1 - (\r\n        (IFNULL(FAILS_2G, 0) + IFNULL(FAILS_3G, 0) + IFNULL(FAILS_4G, 0)) /\r\n        (IFNULL(ATTS_2G, 0) + IFNULL(ATTS_3G, 0) + IFNULL(ATTS_4G, 0))\r\n    ) AS CSSR\r\n-- FAILS_2G + FAILS_3G + FAILS_4G AS FAILS\r\nFROM CTE_4G\r\nLEFT JOIN CTE_3G ON 1=1\r\nLEFT JOIN CTE_2G ON 1=1;",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Overall CSSR",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "(IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G) AS CDR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "blue"
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 3,
+            "x": 16,
+            "y": 28
+          },
+          "id": 67,
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "WITH CTE_4G AS\r\n(\r\n  SELECT\r\nSUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`) as 'ATTS_4G',\r\nSUM(`DASHBOARD_4G_DROPPED_VOLTE_CALLS`) AS `FAILS_4G`\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\n\r\n),\r\nCTE_3G AS\r\n(\r\nSELECT \r\nSUM(`VFQ_GROUP_3G_CALLS`) AS 'ATTS_3G',\r\nSUM(`DASHBOARD_3G_DROPS`) AS 'FAILS_3G'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\n\r\n),\r\nCTE_2G AS\r\n(\r\nSELECT \r\nSUM(`DASHBOARD_2G_CALLS_V2`) AS 'ATTS_2G',\r\nSUM(`DASHBOARD_2G_DROPS_V2`) AS 'FAILS_2G'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\n\r\n)\r\nSELECT \r\n    (IFNULL(FAILS_2G, 0) + IFNULL(FAILS_3G, 0) + IFNULL(FAILS_4G, 0)) / \r\n    (IFNULL(ATTS_2G, 0) + IFNULL(ATTS_3G, 0) + IFNULL(ATTS_4G, 0)) AS CDR\r\n-- FAILS_2G + FAILS_3G + FAILS_4G AS FAILS\r\nFROM \r\n    CTE_4G\r\nLEFT JOIN CTE_3G ON 1=1 -- USING (`DATETIME_KEY`, `SITETYPE`)\r\nLEFT JOIN CTE_2G ON 1=1 -- USING (`DATETIME_KEY`, `SITETYPE`);\r\n",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Overall CDR",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "gbytes"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 9,
+            "x": 0,
+            "y": 33
+          },
+          "id": 70,
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "WITH\r\nCTE_2G AS\r\n(\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\n(SUM(`PS TRAFFIC DL_MBYTES_PLANNING`) + SUM(`PS TRAFFIC UL_MBYTES_PLANNING`)) / 1024 / 1024 / 1024 AS  '2G_VOLUME'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, `SITETYPE`\r\nORDER BY `DATETIME_KEY`\r\n),\r\nCTE_3G AS\r\n(\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`ARN_3G_PS_TOTAL_TRAFFIC`) * 1024 * 1024 * 1024/ 1000000 AS '3G_VOLUME'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, `SITETYPE`\r\nORDER BY `DATETIME_KEY`\r\n),\r\nCTE_4G AS\r\n(\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\n(SUM(`L.THRP.BITS.DL(BIT)`) + SUM(`L.THRP.BITS.UL(BIT)`)) / 8 / 1024 /1024 / 1024 AS `4G_VOLUME`\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, `SITETYPE`\r\nORDER BY `DATETIME_KEY`\r\n),\r\nCTE_5G AS\r\n(\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\n(SUM(`N.THPVOL.DL(KBIT)`) + SUM(`N.THPVOL.UL(KBIT)`)) / 8 / 1024 / 1024 AS `5G_VOLUME`\r\n\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, `SITETYPE`\r\nORDER BY `DATETIME_KEY`\r\n)\r\n\r\nSELECT\r\n    `DATETIME_KEY`,\r\n    `SITETYPE`,\r\n    IFNULL(`2G_VOLUME`, 0) + IFNULL(`3G_VOLUME`, 0) + IFNULL(`4G_VOLUME`, 0) + IFNULL(`5G_VOLUME`, 0) AS `DATA_VOLUME`\r\nFROM\r\n    CTE_5G\r\nLEFT JOIN CTE_4G USING (`DATETIME_KEY`, `SITETYPE`)\r\nLEFT JOIN CTE_3G USING (`DATETIME_KEY`, `SITETYPE`)\r\nLEFT JOIN CTE_2G USING (`DATETIME_KEY`, `SITETYPE`);",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "decimals": 0,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "locale"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 9,
+            "x": 10,
+            "y": 33
+          },
+          "id": 71,
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "11.0.0",
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "WITH\r\nCTE_2G AS\r\n(\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSITETYPE,\r\nSUM(`DASHBOARD_2G_MINUTES_V2T`) AS  '2G_MINUTES'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VENUENAME` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, SITETYPE\r\nORDER BY `DATETIME_KEY`\r\n),\r\nCTE_3G AS\r\n(\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSITETYPE,\r\nSUM(`AAM_CS_ERLANGS_GROUP`) * 60 AS '3G_CS_MINUTES'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VENUENAME` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, SITETYPE\r\nORDER BY `DATETIME_KEY`\r\n),\r\nCTE_4G AS\r\n(\r\nSELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSITETYPE,\r\nSUM(`4G ERLANGS VOICE`) * 60 as '4G_MINUTES'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VENUENAME` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, SITETYPE\r\nORDER BY `DATETIME_KEY`\r\n)\r\n\r\nSELECT\r\n    DATETIME_KEY,\r\n    SITETYPE,\r\n    IFNULL(`4G_MINUTES`, 0) + IFNULL(`2G_MINUTES`, 0) + IFNULL(`3G_CS_MINUTES`, 0) AS `MINUTES`\r\nFROM\r\n    CTE_4G\r\nLEFT JOIN CTE_2G USING (`DATETIME_KEY`, `SITETYPE`)\r\nLEFT JOIN CTE_3G USING (`DATETIME_KEY`, `SITETYPE`);\r\n",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "title": "BANNERS",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "id": 64,
+      "panels": [
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "series",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "bars",
+                "fillOpacity": 3,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "percent"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "line"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "none"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 0,
+            "y": 5
+          },
+          "id": 59,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`4G ERLANGS VOICE`) * 60 as '4G_MINUTES'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`AAM_CS_ERLANGS_GROUP`) * 60 AS '3G_MINUTES'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "3G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`DASHBOARD_2G_MINUTES_V2T`) AS  '2G_MINUTES'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "2G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "name": "Expression",
+                "type": "__expr__",
+                "uid": "__expr__"
+              },
+              "expression": "$2G+$3G+$4G",
+              "hide": false,
+              "refId": "TOTAL",
+              "type": "math"
+            }
+          ],
+          "title": "Overall Minutes | vs. Tech Distribution",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "series",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 7,
+            "y": 5
+          },
+          "id": 57,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "WITH CTE_4G AS (\r\n    SELECT \r\n        CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n        SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`) AS `FAILS_4G`,\r\n        SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) AS `ATTS_4G`\r\n    FROM \r\n        ran_hourly.cell_4g_basic \r\n    JOIN \r\n        aamprivate.cell_list_special_events_aam\r\n        ON cell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n    WHERE\r\n        $__timeFilter(`TIME`)\r\n        AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n        AND `SITETYPE` IN ($VENUETYPE)\r\n    GROUP BY\r\n        `DATETIME_KEY`\r\n),\r\nCTE_3G AS (\r\n    SELECT \r\n        CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n        SUM(`VFQ_GROUP_3G_RAB_ATT_CS`) - SUM(`VFQ_GROUP_3G_RAB_SUCC_16`) AS `FAILS_3G`,\r\n        SUM(`VFQ_GROUP_3G_RAB_ATT_CS`) AS `ATTS_3G`\r\n    FROM \r\n        ran_hourly.cell_3g_basic \r\n    JOIN \r\n        aamprivate.cell_list_special_events_aam\r\n        ON cell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n    WHERE\r\n        $__timeFilter(`TIME`)\r\n        AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n        AND `SITETYPE` IN ($VENUETYPE)\r\n    GROUP BY\r\n        `DATETIME_KEY`\r\n),\r\nCTE_2G AS (\r\n    SELECT \r\n        CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n        SUM(`VFQ_GROUP_2G_RTCH_ASSIGN_REQUEST`) - SUM(`VFQ_GROUP_2G_ACC_SUCC`) AS `FAILS_2G`,\r\n        SUM(`VFQ_GROUP_2G_RTCH_ASSIGN_REQUEST`) AS `ATTS_2G`\r\n    FROM \r\n        ran_hourly.cell_2g_basic \r\n    JOIN \r\n        aamprivate.cell_list_special_events_aam\r\n        ON cell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n    WHERE\r\n        $__timeFilter(`TIME`)\r\n        AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n        AND `SITETYPE` IN ($VENUETYPE)\r\n    GROUP BY\r\n        `DATETIME_KEY`\r\n)\r\nSELECT \r\n    `DATETIME_KEY`, \r\n    1 - ((IFNULL(FAILS_2G, 0) + IFNULL(FAILS_3G, 0) + IFNULL(FAILS_4G, 0)) \r\n        / NULLIF(IFNULL(ATTS_2G, 0) + IFNULL(ATTS_3G, 0) + IFNULL(ATTS_4G, 0), 0)) AS CSSR,\r\n    IFNULL(FAILS_2G, 0) + IFNULL(FAILS_3G, 0) + IFNULL(FAILS_4G, 0) AS FAILS\r\n--    ,    IFNULL(ATTS_2G, 0) + IFNULL(ATTS_3G, 0) + IFNULL(ATTS_4G, 0) AS ATTEMPTS\r\nFROM \r\n    (SELECT DISTINCT `DATETIME_KEY` FROM CTE_4G\r\n     UNION\r\n     SELECT DISTINCT `DATETIME_KEY` FROM CTE_3G\r\n     UNION\r\n     SELECT DISTINCT `DATETIME_KEY` FROM CTE_2G) AS ALL_DATES\r\nLEFT JOIN CTE_4G USING (`DATETIME_KEY`)\r\nLEFT JOIN CTE_3G USING (`DATETIME_KEY`)\r\nLEFT JOIN CTE_2G USING (`DATETIME_KEY`)\r\nORDER BY `DATETIME_KEY`;\r\n",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Overall CSSR",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "(IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G) AS CDR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "series",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 14,
+            "y": 5
+          },
+          "id": 58,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "WITH CTE_4G AS (\r\n    SELECT \r\n        CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n        SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`) AS `ATTS_4G`,\r\n        SUM(`DASHBOARD_4G_DROPPED_VOLTE_CALLS`) AS `FAILS_4G`\r\n    FROM \r\n        ran_hourly.cell_4g_basic \r\n    JOIN \r\n        aamprivate.cell_list_special_events_aam\r\n        ON cell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n    WHERE\r\n        $__timeFilter(`TIME`)\r\n        AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n        AND `SITETYPE` IN ($VENUETYPE)\r\n    GROUP BY\r\n        `DATETIME_KEY`\r\n),\r\nCTE_3G AS (\r\n    SELECT \r\n        CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n        SUM(`VFQ_GROUP_3G_CALLS`) AS `ATTS_3G`,\r\n        SUM(`DASHBOARD_3G_DROPS`) AS `FAILS_3G`\r\n    FROM \r\n        ran_hourly.cell_3g_basic \r\n    JOIN \r\n        aamprivate.cell_list_special_events_aam\r\n        ON cell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n    WHERE\r\n        $__timeFilter(`TIME`)\r\n        AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n        AND `SITETYPE` IN ($VENUETYPE)\r\n    GROUP BY\r\n        `DATETIME_KEY`\r\n),\r\nCTE_2G AS (\r\n    SELECT \r\n        CONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n        SUM(`DASHBOARD_2G_CALLS_V2`) AS `ATTS_2G`,\r\n        SUM(`DASHBOARD_2G_DROPS_V2`) AS `FAILS_2G`\r\n    FROM \r\n        ran_hourly.cell_2g_basic \r\n    JOIN \r\n        aamprivate.cell_list_special_events_aam\r\n        ON cell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\n    WHERE\r\n        $__timeFilter(`TIME`)\r\n        AND cell_list_special_events_aam.`VenueName` = $Venue_Name\r\n        AND `SITETYPE` IN ($VENUETYPE)\r\n    GROUP BY\r\n        `DATETIME_KEY`\r\n)\r\nSELECT \r\n    `DATETIME_KEY`, \r\n    (IFNULL(FAILS_2G, 0) + IFNULL(FAILS_3G, 0) + IFNULL(FAILS_4G, 0)) \r\n        / NULLIF((IFNULL(ATTS_2G, 0) + IFNULL(ATTS_3G, 0) + IFNULL(ATTS_4G, 0)), 0) AS CDR,\r\n    IFNULL(FAILS_2G, 0) + IFNULL(FAILS_3G, 0) + IFNULL(FAILS_4G, 0) AS FAILS\r\n    -- IFNULL(ATTS_2G, 0) + IFNULL(ATTS_3G, 0) + IFNULL(ATTS_4G, 0) AS ATTEMPTS\r\nFROM \r\n    (SELECT DISTINCT `DATETIME_KEY` FROM CTE_4G\r\n     UNION\r\n     SELECT DISTINCT `DATETIME_KEY` FROM CTE_3G\r\n     UNION\r\n     SELECT DISTINCT `DATETIME_KEY` FROM CTE_2G) AS ALL_DATES\r\nLEFT JOIN CTE_4G USING (`DATETIME_KEY`)\r\nLEFT JOIN CTE_3G USING (`DATETIME_KEY`)\r\nLEFT JOIN CTE_2G USING (`DATETIME_KEY`)\r\nORDER BY `DATETIME_KEY`;\r\n",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Overall CDR",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "series",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "bars",
+                "fillOpacity": 3,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "percent"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "line"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "decgbytes"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "none"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 0,
+            "y": 15
+          },
+          "id": 60,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n(SUM(`PS TRAFFIC DL_MBYTES_PLANNING`) + SUM(`PS TRAFFIC UL_MBYTES_PLANNING`)) / 1024 / 1024 / 1024 AS  '2G_VOLUME'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "2G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`ARN_3G_PS_TOTAL_TRAFFIC`) * 1024 * 1024 * 1024/ 1000000 AS '3G_VOLUME'\r\n\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "3G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n(SUM(`L.THRP.BITS.DL(BIT)`) + SUM(`L.THRP.BITS.UL(BIT)`)) / 8 / 1024 /1024 / 1024 AS `4G_VOLUME`\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n(SUM(`N.THPVOL.DL(KBIT)`) + SUM(`N.THPVOL.UL(KBIT)`)) / 8 / 1024 / 1024 AS `5G_VOLUME`\r\n\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "5G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "name": "Expression",
+                "type": "__expr__",
+                "uid": "__expr__"
+              },
+              "expression": "$2G+$3G+$4G+$5G",
+              "hide": false,
+              "refId": "TOTAL",
+              "type": "math"
+            }
+          ],
+          "title": "Overall Data | vs. Tech Distribution",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "series",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL_USERS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 7,
+            "y": 15
+          },
+          "id": 61,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`L.TRAFFIC.USER.MAX`) as '4G_USERS_MAX'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, `SITETYPE`\r\nORDER BY `DATETIME_KEY`\r\n",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`L.TRAFFIC.USER.MAX`) as 'TOTAL_USERS'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`\r\n",
+              "refId": "TOTALUSERS",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Max Users | 4G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "1 - ((IFNULL(FAILS_2G,0) + IFNULL(FAILS_3G,0) + IFNULL(FAILS_4G,0)) / (ATTS_2G + ATTS_3G + ATTS_4G)) AS CSSR,",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "series",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL_USERS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 14,
+            "y": 15
+          },
+          "id": 62,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`N.USER.RRCCONN.MAX.SUM`) as '5G_USERS_MAX'\r\n\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`, `SITETYPE`\r\nORDER BY `DATETIME_KEY`\r\n",
+              "refId": "5G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": false,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`N.USER.RRCCONN.MAX.SUM`) as 'TOTAL_USERS'\r\n\r\nFROM \r\nran_hourly.cell_5g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`\r\n",
+              "refId": "TOTALUSERS",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Max Users | 5G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "Ratio of 2G, 3G Calls over 2G, 3G, 4G calls as a percentage",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "series",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 0,
+            "y": 25
+          },
+          "id": 56,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n-- `TYPE`,\r\nSUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) AS `ATT`\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "4G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`VFQ_GROUP_2G_RTCH_ASSIGN_REQUEST`) AS 'ATT'\r\n\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "2G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "dataset": "aam",
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "hide": true,
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\nSUM(`VFQ_GROUP_3G_RAB_ATT_CS`) AS 'ATT'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "3G",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            },
+            {
+              "datasource": {
+                "name": "Expression",
+                "type": "__expr__",
+                "uid": "__expr__"
+              },
+              "expression": "($2G+$3G)/($2G+$3G+$4G)",
+              "hide": false,
+              "refId": "LEGACYRATIO",
+              "type": "math"
+            }
+          ],
+          "title": "Legacy Calls over total Calls",
+          "type": "timeseries"
+        }
+      ],
+      "title": "Chart au pain",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 24
+      },
+      "id": 43,
+      "panels": [
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 0,
+            "y": 6
+          },
+          "id": 46,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`) AS `FAILS`,\r\nSUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`) / SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`)\r\nas '4G_VOLTE_CSSR'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "VOLTE CSSR | 4G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 7,
+            "y": 6
+          },
+          "id": 53,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`VFQ_GROUP_3G_RAB_SUCC_16`) / SUM(`VFQ_GROUP_3G_RAB_ATT_CS`) AS '3G_CS_CSSR',\r\nSUM(`VFQ_GROUP_3G_RAB_ATT_CS`) - SUM(`VFQ_GROUP_3G_RAB_SUCC_16`) AS 'FAILS'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Voice CSSR | 3G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 14,
+            "y": 6
+          },
+          "id": 54,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`VFQ_GROUP_2G_ACC_SUCC`) / SUM(`VFQ_GROUP_2G_RTCH_ASSIGN_REQUEST`) AS '2G_RRC_SR',\r\nSUM(`VFQ_GROUP_2G_RTCH_ASSIGN_REQUEST`) - SUM(`VFQ_GROUP_2G_ACC_SUCC`) AS 'FAILS'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Voice CSSR | 2G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "DROPS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 7
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 0,
+            "y": 16
+          },
+          "id": 47,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`DASHBOARD_4G_DROPPED_VOLTE_CALLS`) / SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)\r\nas '4G_VOLTE_CDR',\r\nSUM(`DASHBOARD_4G_DROPPED_VOLTE_CALLS`) AS `DROPS`\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "VOLTE CDR | 4G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 7,
+            "y": 16
+          },
+          "id": 52,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`DASHBOARD_3G_DROPS`) / SUM(`VFQ_GROUP_3G_CALLS`) AS '3G_CDR',\r\nSUM(`DASHBOARD_3G_DROPS`) AS 'FAILS'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Voice CDR | 3G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 7,
+            "x": 14,
+            "y": 16
+          },
+          "id": 55,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`DASHBOARD_2G_DROPS_V2`) / SUM(`DASHBOARD_2G_CALLS_V2`) AS '2G_CALL_COMPLETION',\r\nSUM(`DASHBOARD_2G_DROPS_V2`) AS 'FAILS'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_2g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_2g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Voice CDR | 2G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "This can be more than 100% because of the way the CSFB.E2X counters peg.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 11,
+            "x": 0,
+            "y": 26
+          },
+          "id": 48,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`L.CSFB.PrepAtt`) - ( IFNULL(SUM(`L.CSFB.E2W`),0) + IFNULL(SUM(`L.CSFB.E2G`),0) + IFNULL(SUM(`L.CSFB.E2T`),0) ) AS `FAILS`,\r\n(IFNULL(SUM(`L.CSFB.E2W`),0) + IFNULL(SUM(`L.CSFB.E2G`),0) + IFNULL(SUM(`L.CSFB.E2T`),0)) / SUM(`L.CSFB.PrepAtt`) AS '4G_CSFB_PREP_SR'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "CSFB PREP SR | 4G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "FAILS"
+                },
+                "properties": [
+                  {
+                    "id": "custom.axisPlacement",
+                    "value": "right"
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "bars"
+                  },
+                  {
+                    "id": "unit",
+                    "value": "none"
+                  },
+                  {
+                    "id": "custom.stacking",
+                    "value": {
+                      "group": "A",
+                      "mode": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 11,
+            "x": 11,
+            "y": 26
+          },
+          "id": 51,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nSUM(`VFQ_GROUP_3G_RRC_SUCC_16`) / SUM(`VFQ_GROUP_3G_RRC_ATT_16`) AS '3G_RRC_SR',\r\nSUM(`VFQ_GROUP_3G_RRC_ATT_16`) - SUM(`VFQ_GROUP_3G_RRC_SUCC_16`) AS 'FAILS'\r\n-- (SUM(`DASHBOARD_4G_VOLTE_ATT_V7R`) - SUM(`DASHBOARD_4G_VOLTE_SUCC_V7R`)) AS '4G_VOLTE_FAILS'\r\n\r\nFROM \r\nran_hourly.cell_3g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_3g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "RRC SR | 3G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "This can be more than 100% because of the way the CSFB.E2X counters peg.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "dBm"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 11,
+            "x": 0,
+            "y": 36
+          },
+          "id": 49,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nAVG(`L.UL.INTERFERENCE.AVG(DBM)`) as '4G_NI_AVG'\r\n\r\nFROM \r\nran_hourly.cell_4g_basic JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_4g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name\r\nAND\r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Interference | 4G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "vYRvbvDVk"
+          },
+          "description": "This can be more than 100% because of the way the CSFB.E2X counters peg.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "drawStyle": "line",
+                "fillOpacity": 0,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "auto",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "decimals": 3,
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "dBm"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 11,
+            "x": 11,
+            "y": 36
+          },
+          "id": 50,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "mean"
+              ],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "mysql",
+                "uid": "vYRvbvDVk"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT \r\nCONVERT_TZ(`TIME`, '+03:00', '+00:00') AS `DATETIME_KEY`,\r\n`SITETYPE`,\r\nAVG(`N.UL.NI.AVG(DBM)`) as '5G_NI_AVG'\r\n\r\nFROM \r\nran_hourly.cell_5g_basic  JOIN aamprivate.cell_list_special_events_aam\r\nON \r\ncell_5g_basic.`CELL NAME` = cell_list_special_events_aam.`CELLNAME`\r\nWHERE\r\n--  `TIME` >= NOW() - INTERVAL 14 DAY\r\n $__timeFilter(`TIME`)\r\nAND\r\ncell_list_special_events_aam.`VenueName` = $Venue_Name -- $Venue_Name\r\nAND \r\n`SITETYPE` IN ($VENUETYPE)\r\nGROUP BY\r\n`DATETIME_KEY`,\r\n`SITETYPE`\r\nORDER BY `DATETIME_KEY`",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
+            }
+          ],
+          "title": "Interference | 5G",
+          "transformations": [
+            {
+              "id": "prepareTimeSeries",
+              "options": {
+                "format": "multi"
+              }
+            }
+          ],
+          "type": "timeseries"
+        }
+      ],
+      "title": "Blast From the Past",
+      "type": "row"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 39,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": "'%'",
+        "current": {
+          "selected": false,
+          "text": "LUSAIL INT'L CIRCUIT",
+          "value": "LUSAIL INT'L CIRCUIT"
+        },
+        "datasource": {
+          "type": "mysql",
+          "uid": "vYRvbvDVk"
+        },
+        "definition": "select distinct(`VENUENAME`) from aamprivate.cell_list_special_events_aam;",
+        "hide": 0,
+        "includeAll": true,
+        "multi": false,
+        "name": "Venue_Name",
+        "options": [],
+        "query": "select distinct(`VENUENAME`) from aamprivate.cell_list_special_events_aam;",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allValue": "'%'",
+        "current": {
+          "selected": true,
+          "text": [
+            "Outdoor",
+            "Indoor"
+          ],
+          "value": [
+            "Outdoor",
+            "Indoor"
+          ]
+        },
+        "datasource": {
+          "type": "mysql",
+          "uid": "vYRvbvDVk"
+        },
+        "definition": "select distinct `SITETYPE`\nfrom \naamprivate.cell_list_special_events_aam\nwhere\n`VENUENAME` = $Venue_Name",
+        "description": "VENUETYPE",
+        "hide": 0,
+        "includeAll": false,
+        "label": "VENUETYPE",
+        "multi": true,
+        "name": "VENUETYPE",
+        "options": [],
+        "query": "select distinct `SITETYPE`\nfrom \naamprivate.cell_list_special_events_aam\nwhere\n`VENUENAME` = $Venue_Name",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timeRangeUpdatedDuringEditOrView": false,
+  "timepicker": {
+    "refresh_intervals": [
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "browser",
+  "title": "Special Event - 2024 Update",
+  "uid": "fe75rwok0lf5sc",
+  "version": 111,
+  "weekStart": ""
+}
